@@ -5,7 +5,8 @@ import { connection } from 'next/server';
 import { SiteShell } from '@/components/site-shell';
 import { CompanySearch } from '@/components/company-search';
 import { formatEnterpriseNumber, parseEnterpriseNumber } from '@/lib/enterprise-number';
-import { findCompany, keyFigures, type FinancialYear } from '@/repositories/companies';
+import { CompanyFinancials } from '@/components/company-financials';
+import { findCompany } from '@/repositories/companies';
 
 type Props = { params: Promise<{ number: string }> };
 
@@ -22,26 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const euro = new Intl.NumberFormat('en-GB', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-});
-const decimal = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
-const percent = new Intl.NumberFormat('en-GB', { style: 'percent', maximumFractionDigits: 1 });
-
 const date = (value: string | null) =>
   value
     ? new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(
         new Date(value + 'T00:00:00Z'),
       )
     : '—';
-
-function ratio(year: FinancialYear, top: string, bottom: string) {
-  const a = Number(year.figures[top]);
-  const b = Number(year.figures[bottom]);
-  return year.figures[top] && year.figures[bottom] && b !== 0 ? percent.format(a / b) : null;
-}
 
 export default async function Page({ params }: Props) {
   const raw = (await params).number;
@@ -92,93 +79,15 @@ export default async function Page({ params }: Props) {
               </dl>
             </header>
 
-            <section aria-labelledby="figures-title" className="mt-12">
-              <h2 id="figures-title" className="text-xl font-semibold tracking-tight">
-                Key figures
-              </h2>
+            <div className="mt-12">
               {company.years.length === 0 ? (
-                <p className="mt-3 text-neutral-600">
+                <p className="text-neutral-600">
                   None of the imported filings contains structured figures.
                 </p>
               ) : (
-                <>
-                  <div className="mt-4 overflow-x-auto rounded-xl border border-neutral-200">
-                    <table className="w-full min-w-[40rem] text-sm">
-                      <thead className="bg-neutral-50 text-neutral-600">
-                        <tr>
-                          <th scope="col" className="px-4 py-3 text-left font-medium">
-                            Financial year ending
-                          </th>
-                          {company.years.map((y) => (
-                            <th key={y.reference} scope="col" className="px-4 py-3 text-right font-medium">
-                              <span className="block text-neutral-900">{date(y.end)}</span>
-                              {y.months !== null && y.months !== 12 && (
-                                <span className="block text-xs font-normal text-amber-700">
-                                  {y.months} months
-                                </span>
-                              )}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-neutral-200">
-                        {keyFigures.map((k) => (
-                          <tr key={k.code}>
-                            <th scope="row" className="px-4 py-2.5 text-left font-normal text-neutral-700">
-                              {k.label}
-                              <span className="ml-2 text-xs text-neutral-400">{k.code}</span>
-                            </th>
-                            {company.years.map((y) => {
-                              const value = y.figures[k.code];
-                              return (
-                                <td key={y.reference} className="px-4 py-2.5 text-right tabular-nums">
-                                  {value === undefined ? (
-                                    <span className="text-neutral-400" title="Not published">
-                                      —
-                                    </span>
-                                  ) : 'unit' in k ? (
-                                    decimal.format(Number(value))
-                                  ) : (
-                                    euro.format(Number(value))
-                                  )}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        ))}
-                        <tr className="bg-neutral-50/60">
-                          <th scope="row" className="px-4 py-2.5 text-left font-normal text-neutral-700">
-                            Net margin
-                          </th>
-                          {company.years.map((y) => (
-                            <td key={y.reference} className="px-4 py-2.5 text-right tabular-nums">
-                              {ratio(y, '9904', '70') ?? <span className="text-neutral-400">—</span>}
-                            </td>
-                          ))}
-                        </tr>
-                        <tr className="bg-neutral-50/60">
-                          <th scope="row" className="px-4 py-2.5 text-left font-normal text-neutral-700">
-                            Equity ratio
-                          </th>
-                          {company.years.map((y) => (
-                            <td key={y.reference} className="px-4 py-2.5 text-right tabular-nums">
-                              {ratio(y, '10/15', '20/58') ?? (
-                                <span className="text-neutral-400">—</span>
-                              )}
-                            </td>
-                          ))}
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p className="mt-3 text-xs leading-5 text-neutral-500">
-                    Source: National Bank of Belgium, Central Balance Sheet Office. A dash means the
-                    figure was not published in that filing, for example revenue in an abridged
-                    model. Financial years that are not 12 months long are marked.
-                  </p>
-                </>
+                <CompanyFinancials name={company.name ?? display} years={company.years} />
               )}
-            </section>
+            </div>
 
             <section aria-labelledby="filings-title" className="mt-12">
               <h2 id="filings-title" className="text-xl font-semibold tracking-tight">
