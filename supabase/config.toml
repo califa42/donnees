@@ -1,23 +1,23 @@
-project_id = "hikari-oss"
+project_id = "donnees"
 [api]
 enabled = true
-port = 55421
+port = 55521
 schemas = ["public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 [db]
-port = 55422
-shadow_port = 55420
+port = 55522
+shadow_port = 55520
 major_version = 17
 [db.seed]
 enabled = false
 [studio]
 enabled = true
-port = 55423
+port = 55523
 api_url = "http://127.0.0.1"
 [inbucket]
 enabled = true
-port = 55424
+port = 55524
 [storage]
 enabled = false
 [realtime]
