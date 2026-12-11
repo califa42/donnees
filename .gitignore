@@ -11,3 +11,6 @@
 .DS_Store
 /supabase/.temp/
 /supabase/.branches/
+
+# Sorties du script de test BNB (données d'entreprises, ne pas committer)
+/nbb-test-output/
