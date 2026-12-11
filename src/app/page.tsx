@@ -21,6 +21,7 @@ import {
 import { getSubscriptionPriceDisplay } from '@/config/pricing.config';
 import { subscriptionPlans } from '@/lib/subscription-plans';
 import { SiteShell } from '@/components/site-shell';
+import { CompanySearch } from '@/components/company-search';
 import { Testimonials } from '@/components/testimonials';
 import { BlogCard } from '@/components/blog-card';
 import { SectionHeading } from '@/components/section-heading';
@@ -81,6 +82,7 @@ export default function Home() {
             Accounts, subscriptions, and content. Connected in one open-source
             Next.js application, ready for your ideas.
           </p>
+          <CompanySearch className="mt-7 max-w-xl text-left" />
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               className="button rounded-lg px-6"
