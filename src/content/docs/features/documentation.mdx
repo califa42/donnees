@@ -49,9 +49,9 @@ The filename owns its single-segment URL, such as `/blog/your-article`. Articles
 
 ## Customize the listings
 
-Edit `src/components/blog-card.tsx` to change the shared cover, date, and title presentation on Blog and the landing page. `src/app/blog/page.tsx` composes the full listing; `src/app/page.tsx` selects the latest two articles for the landing page. Both use `getBlogPages()` from `src/lib/blog-source.ts`, which filters published articles and sorts their dates newest first.
+Edit `src/components/blog-card.tsx` to change the shared cover, date, and title presentation on Blog. `src/app/blog/page.tsx` composes the full listing with `getBlogPages()` from `src/lib/blog-source.ts`, which filters published articles and sorts their dates newest first.
 
-Change shared MDX components in `mdx-components.tsx` and collection schemas in `source.config.ts`. For branding, edit `src/components/logo.tsx`, `src/app/icon.svg`, and `src/app/globals.css`. The hero and footer share `public/sun.svg`.
+Change shared MDX components in `mdx-components.tsx` and collection schemas in `source.config.ts`. For branding, edit `src/components/logo.tsx`, `src/app/icon.svg`, and `src/app/globals.css`. Blog cards without a cover use `public/sun.svg`.
 
 ## Verify your content
 

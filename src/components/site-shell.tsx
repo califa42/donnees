@@ -2,13 +2,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { SiteFooter } from '@/components/site-footer';
 
-export function SiteShell({
-  children,
-  home = false,
-}: {
-  children: React.ReactNode;
-  home?: boolean;
-}) {
+export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <header className="border-b border-slate-200 bg-white">
@@ -24,16 +18,7 @@ export function SiteShell({
             aria-label="Main navigation"
             className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm"
           >
-            {home ? (
-              <a href="#pricing">Pricing</a>
-            ) : (
-              <Link href="/#pricing">Pricing</Link>
-            )}
-            {home ? (
-              <a href="#coremvp">CoreMVP</a>
-            ) : (
-              <Link href="/#coremvp">CoreMVP</Link>
-            )}
+            <Link href="/#pricing">Pricing</Link>
             <Link href="/docs">Docs</Link>
             <Link href="/blog">Blog</Link>
             <a href="https://github.com/coremvp/hikari">GitHub</a>
