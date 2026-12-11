@@ -42,7 +42,7 @@ bunx supabase migration up --local
 bun run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) and create an account. Signup signs you in immediately and opens Dashboard. Email confirmation is disabled. Password recovery emails arrive in the local Supabase mailbox at [127.0.0.1:55424](http://127.0.0.1:55424).
+Open [localhost:3000](http://localhost:3000) and create an account. Signup signs you in immediately and opens Dashboard. Email confirmation is disabled. Password recovery emails arrive in the local Supabase mailbox at [127.0.0.1:55524](http://127.0.0.1:55524).
 
 `bun install` installs Supabase CLI 2.119.0 from this project's dev dependencies. The version/help commands verify that local installation. No global Supabase installation, `supabase init`, provider login, or hosted Supabase project is needed. See the [local Supabase requirements](https://supabase.com/docs/guides/local-development/cli/getting-started).
 
@@ -50,7 +50,7 @@ Open [localhost:3000](http://localhost:3000) and create an account. Signup signs
 
 `migration up --local` applies the repository’s pending migrations to this local project, including the billing tables. Run it before the first signup. If a migration reports existing legacy application data, stop and preserve it; this quickstart targets a fresh project. It does not require a database reset.
 
-The local Supabase project is `hikari-oss`, using ports 55420–55424. Its services are separate from other projects on your machine. Stop your development server and run `bunx supabase stop` when finished. Use `bunx supabase db reset` only to reset disposable local data.
+The local Supabase project is `donnees`, using ports 55520–55524. Its services are separate from other projects on your machine. Stop your development server and run `bunx supabase stop` when finished. Use `bunx supabase db reset` only to reset disposable local data.
 
 ## Choose your next step
 
