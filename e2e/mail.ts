@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-const origin = 'http://127.0.0.1:55424';
+const origin = 'http://127.0.0.1:55524';
 export async function localEmailLink(email: string) {
   let link: string | undefined;
   await expect

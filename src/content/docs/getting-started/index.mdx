@@ -49,7 +49,7 @@ bunx supabase migration up --local
 ./coremvp env sync
 ```
 
-Supabase starts the `hikari-oss` project on ports 55420–55424. The template CLI writes the local connection settings to ignored `.env.local`, preserving existing Stripe settings. Keep this file private.
+Supabase starts the `donnees` project on ports 55520–55524. The template CLI writes the local connection settings to ignored `.env.local`, preserving existing Stripe settings. Keep this file private.
 
 `migration up --local` applies the repository’s pending migrations, including the billing tables, to this local project before signup. If a migration reports existing legacy application data, stop and preserve it; this guide targets a fresh project. A database reset is unnecessary.
 
@@ -72,7 +72,7 @@ If a required setting is missing, run `./coremvp env list`. It reports names and
 
 ## Check account recovery
 
-Sign out, select **Forgot password?** on the sign-in page, and submit your account email. Open the local mailbox at [127.0.0.1:55424](http://127.0.0.1:55424). Follow the recovery link, set a new password, and sign in again. This mailbox is local test infrastructure.
+Sign out, select **Forgot password?** on the sign-in page, and submit your account email. Open the local mailbox at [127.0.0.1:55524](http://127.0.0.1:55524). Follow the recovery link, set a new password, and sign in again. This mailbox is local test infrastructure.
 
 ## Stop local services
 
